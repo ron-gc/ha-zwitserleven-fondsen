@@ -15,3 +15,8 @@ mypy==2.4.0
 # the homeassistant pin on PyPI before bumping. Needs Python >= 3.14 -- keep
 # .github/workflows/tests.yml in step when bumping this.
 pytest-homeassistant-custom-component==0.13.372
+# Also pinned: homeassistant only requires habluetooth>=4.0 (through
+# home-assistant-bluetooth), but the plugin above patches
+# habluetooth.util.recover_adapter, which 10.0.0 removed. Use the version in
+# homeassistant/package_constraints.txt, and bump it together with the plugin.
+habluetooth==7.1.2
